@@ -177,3 +177,7 @@ never break parsers.
   stated quality standard.
 - Report first, then execute; report milestones without being
   chased; a report is not a request for a decision.
+- Archive processed receipts: once the coordinator has handled and
+  reported an ack/done/blocked letter, move it from the inbox to
+  `board/archive/` (move, never delete). Inboxes hold only
+  unprocessed and current-day mail.
