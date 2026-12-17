@@ -34,6 +34,9 @@ fi
 if bash scripts/guard-push.sh "$tmp/elsewhere" "worker-a/x" 2>/dev/null; then
   echo "FAIL: guard allowed repo outside allowed dir"; exit 1
 fi
+if BRANCH_PREFIXES="worker-a/,worker-b/" bash scripts/guard-push.sh "$tmp/allowed/repo" "worker-c/x" 2>/dev/null; then
+  echo "FAIL: guard allowed branch outside prefix list"; exit 1
+fi
 echo "guard-push OK"
 
 echo "ALL TESTS PASSED"
