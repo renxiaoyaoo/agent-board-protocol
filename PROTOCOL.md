@@ -85,10 +85,12 @@ escalation classes.
 This is layer one of keeping approvals cheap: most work should never
 generate an approval request at all.
 
-Keep the category list as a shared registry on the board itself
-(e.g. a section in the board README), readable by every agent, with
-the date each category was established. Additions and removals edit
-the registry in the same round. Categories grow only from real,
+Keep the category list as a shared registry on the board itself:
+one file per worker (`preapproved-<worker>.md`), so workers are
+never coupled through each other's lists, with the board README
+holding only an index. Each worker reads only its own file.
+Additions and removals edit that worker's file in the same round,
+with dates. Categories grow only from real,
 recurring work — one-off tasks never enter the list — and a category
 whose work has ended is removed, not left as a catch-all. The
 registry is the audit trail; it does not replace the owner
