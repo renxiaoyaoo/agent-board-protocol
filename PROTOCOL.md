@@ -108,11 +108,21 @@ the worker's session.
 
 Boundary, stated plainly: platform-level hard authorization prompts
 inside a worker's own session (security checks that only that
-session can answer) cannot be relayed. The mitigations are
+session can answer) cannot be relayed. An approval letter conveys
+the owner's decision to the worker, but it cannot authenticate the
+owner to the platform check — verified in production: both the
+task letter and the approval letter were refused by the worker
+session's security check, and nothing executed. The mitigations are
 pre-approval (fewer prompts), fixed-entry scripts (the prompt is
 replaced by a narrow, pre-authorized action), and batching the rest
 for the owner. Never pretend a hard prompt was approved through
 the relay.
+
+Practical consequence: a pre-approved category only counts if the
+owner established it inside the worker's own session once. After
+that one-time setup, letters inside the category flow without the
+owner; a category invented by the coordinator and merely announced
+by letter will be refused.
 
 ## Per-project permission set
 
