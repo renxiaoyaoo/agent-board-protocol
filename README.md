@@ -11,7 +11,12 @@ blocked on an approval, the request travels through the board, the human
 approves in the coordinator's session, and the approval travels back.
 
 This protocol was extracted from a system that runs real daily work
-(production orders, capture pipelines, software builds) on a home server.
+(production orders, capture pipelines, software builds) on a home server,
+and that system is itself deployed from this repository: the only
+instance-specific parts are configuration (paths, agent names, task
+categories). Protocol or script changes land here and in the running
+deployment in the same round — the open-source version and the
+self-used version must never fork into two systems.
 It is deliberately boring: plain Markdown files, one shared directory,
 small shell scripts. Boring is the point — every piece can be inspected,
 diffed, and repaired by hand.
